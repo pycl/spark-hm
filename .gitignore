@@ -1,0 +1,47 @@
+# Local data and generated archives
+data/
+spark-dist/
+spark.tgz
+taobao_env*.tar.gz
+*.tar
+*.tgz
+*.zip
+
+# Runtime logs and temporary files
+*.log
+*.out
+*.err
+tmp/
+temp/
+.tmp/
+
+# Spark / Hadoop / Hive local state
+metastore_db/
+derby.log
+spark-warehouse/
+warehouse/
+.sparkStaging/
+checkpoint/
+checkpoints/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebook and screenshot helper artifacts
+.ipynb_checkpoints/
+screenshots/*.b64
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Docker Compose local overrides
+docker-compose.override.yml
+.env

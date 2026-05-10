@@ -1,0 +1,1219 @@
+{
+  "paragraphs": [
+    {
+      "text": "%md\n# Эксперимент Spark TAOBAO-MM\n\n## Цель\n\nЦель этого эксперимента — собрать локальную среду для работы с большими данными на базе Docker, включающую HDFS, YARN, Spark, Hive и Zeppelin, загрузить большой набор данных в HDFS, обработать его с помощью Spark и сравнить время выполнения в следующих двух режимах:\n\n- `--master local[*]`\n- `--master yarn`\n\nВ этом эксперименте используется исходный набор данных TAOBAO-MM.\n\nurl:https://taobao-mm.github.io/\n\nВесь датасет занимает 139 ГБ, в данной работе используется исходные данные tarin из каталога raw, примерно 45 ГБ.\n\nTAOBAO-MM — это крупномасштабный рекомендательный датасет, основанный на логах пользовательских взаимодействий Taobao. Taobao — одна из крупнейших в мире платформ электронной коммерции. Датасет включает исторические последовательности действий для каждого пользователя — до 1 000 взаимодействий — и предоставляет качественные мультимодальные эмбеддинги товаров.",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 15:53:34.635",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch1\u003eЭксперимент Spark TAOBAO-MM\u003c/h1\u003e\n\u003ch2\u003eЦель\u003c/h2\u003e\n\u003cp\u003eЦель этого эксперимента — собрать локальную среду для работы с большими данными на базе Docker, включающую HDFS, YARN, Spark, Hive и Zeppelin, загрузить большой набор данных в HDFS, обработать его с помощью Spark и сравнить время выполнения в следующих двух режимах:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ccode\u003e--master local[*]\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003e--master yarn\u003c/code\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eВ этом эксперименте используется исходный набор данных TAOBAO-MM.\u003c/p\u003e\n\u003cp\u003eurl:https://taobao-mm.github.io/\u003c/p\u003e\n\u003cp\u003eВесь датасет занимает 139 ГБ, в данной работе используется исходные данные tarin из каталога raw, примерно 45 ГБ.\u003c/p\u003e\n\u003cp\u003eTAOBAO-MM — это крупномасштабный рекомендательный датасет, основанный на логах пользовательских взаимодействий Taobao. Taobao — одна из крупнейших в мире платформ электронной коммерции. Датасет включает исторические последовательности действий для каждого пользователя — до 1 000 взаимодействий — и предоставляет качественные мультимодальные эмбеддинги товаров.\u003c/p\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778427316820_1702498368",
+      "id": "paragraph_1778427316820_1702498368",
+      "dateCreated": "2026-05-10 15:35:16.820",
+      "dateStarted": "2026-05-10 15:53:34.635",
+      "dateFinished": "2026-05-10 15:53:34.640",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\r\n\r\n## Environment\r\n\r\nСреда была создана с помощью Docker Compose и содержит следующие сервисы:\r\n\r\n- HDFS NameNode\r\n- HDFS DataNode\r\n- YARN ResourceManager\r\n- YARN NodeManager\r\n- Spark client\r\n- Hive Metastore\r\n- HiveServer2\r\n- Zeppelin\r\n\r\nОсновные контейнеры:\r\n\r\n```bash\r\nnamenode\r\ndatanode\r\nresourcemanager\r\nnodemanager\r\nhistoryserver\r\nspark-client\r\nhive-metastore-postgresql\r\nhive-metastore\r\nhive-server\r\nzeppelin",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 15:36:05.810",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch2\u003eEnvironment\u003c/h2\u003e\n\u003cp\u003eСреда была создана с помощью Docker Compose и содержит следующие сервисы:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003eHDFS NameNode\u003c/li\u003e\n\u003cli\u003eHDFS DataNode\u003c/li\u003e\n\u003cli\u003eYARN ResourceManager\u003c/li\u003e\n\u003cli\u003eYARN NodeManager\u003c/li\u003e\n\u003cli\u003eSpark client\u003c/li\u003e\n\u003cli\u003eHive Metastore\u003c/li\u003e\n\u003cli\u003eHiveServer2\u003c/li\u003e\n\u003cli\u003eZeppelin\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eОсновные контейнеры:\u003c/p\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-bash\"\u003enamenode\ndatanode\nresourcemanager\nnodemanager\nhistoryserver\nspark-client\nhive-metastore-postgresql\nhive-metastore\nhive-server\nzeppelin\u003c/code\u003e\u003c/pre\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778420653705_1822862330",
+      "id": "paragraph_1778420653705_1822862330",
+      "dateCreated": "2026-05-10 13:44:13.705",
+      "dateStarted": "2026-05-10 15:36:05.810",
+      "dateFinished": "2026-05-10 15:36:05.823",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n\n---\n\n## Набору данных\n\n\n\nThe dataset was uploaded to HDFS:\n\n```bash\nhdfs dfs -put -f train_samples.parquet /data/taobao-mm/raw/\nhdfs dfs -put -f train_user_features.parquet /data/taobao-mm/raw/\nhdfs dfs -put -f item_features.parquet /data/taobao-mm/raw/",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 15:59:09.142",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003chr /\u003e\n\u003ch2\u003eНабору данных\u003c/h2\u003e\n\u003cp\u003eThe dataset was uploaded to HDFS:\u003c/p\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-bash\"\u003ehdfs dfs -put -f train_samples.parquet /data/taobao-mm/raw/\nhdfs dfs -put -f train_user_features.parquet /data/taobao-mm/raw/\nhdfs dfs -put -f item_features.parquet /data/taobao-mm/raw/\u003c/code\u003e\u003c/pre\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778420872433_1634771181",
+      "id": "paragraph_1778420872433_1634771181",
+      "dateCreated": "2026-05-10 13:47:52.433",
+      "dateStarted": "2026-05-10 15:59:09.143",
+      "dateFinished": "2026-05-10 15:59:09.148",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n\n### Пояснение к полям набора данных\n\n#### 1. (train_samples / test_samples)\n\n* 129_1 (Int64): User ID\n* 205 (Int64): Item ID\n* label_0 (List of Int8): One-hot label, [1,0] indicates non-click, [0,1] indicates click\n\n#### 2. (train_user_features / test_user_features)\n\n* 129_1 (Int64): User ID\n* 130_1 (Int64): User age\n* 130_2 (Int64): User gender\n* 130_3 (Int64): User province name\n* 130_4 (Int64): User city name\n* 130_5 (Int64): User city level\n* 150_2_180 (List of Int64): List of item IDs the user interacted with, the usual length is 1000\n* 151_2_180 (List of Int64): List of item categories the user interacted with, the usual length is 1000\n\n#### 3. (item_features)\n\n* 205 (Int64): Item ID\n* 206 (Int64): Item category\n* 213 (Int64): Item city name\n* 214 (Int64): Item province name\n\n\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 15:59:26.517",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch3\u003eПояснение к полям набора данных\u003c/h3\u003e\n\u003ch4\u003e1. (train_samples / test_samples)\u003c/h4\u003e\n\u003cul\u003e\n\u003cli\u003e129_1 (Int64): User ID\u003c/li\u003e\n\u003cli\u003e205 (Int64): Item ID\u003c/li\u003e\n\u003cli\u003elabel_0 (List of Int8): One-hot label, [1,0] indicates non-click, [0,1] indicates click\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch4\u003e2. (train_user_features / test_user_features)\u003c/h4\u003e\n\u003cul\u003e\n\u003cli\u003e129_1 (Int64): User ID\u003c/li\u003e\n\u003cli\u003e130_1 (Int64): User age\u003c/li\u003e\n\u003cli\u003e130_2 (Int64): User gender\u003c/li\u003e\n\u003cli\u003e130_3 (Int64): User province name\u003c/li\u003e\n\u003cli\u003e130_4 (Int64): User city name\u003c/li\u003e\n\u003cli\u003e130_5 (Int64): User city level\u003c/li\u003e\n\u003cli\u003e150_2_180 (List of Int64): List of item IDs the user interacted with, the usual length is 1000\u003c/li\u003e\n\u003cli\u003e151_2_180 (List of Int64): List of item categories the user interacted with, the usual length is 1000\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch4\u003e3. (item_features)\u003c/h4\u003e\n\u003cul\u003e\n\u003cli\u003e205 (Int64): Item ID\u003c/li\u003e\n\u003cli\u003e206 (Int64): Item category\u003c/li\u003e\n\u003cli\u003e213 (Int64): Item city name\u003c/li\u003e\n\u003cli\u003e214 (Int64): Item province name\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778428167808_166861592",
+      "id": "paragraph_1778428167808_166861592",
+      "dateCreated": "2026-05-10 15:49:27.808",
+      "dateStarted": "2026-05-10 15:59:26.516",
+      "dateFinished": "2026-05-10 15:59:26.523",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\n\nbase \u003d \"hdfs://namenode:9000/data/taobao-mm/raw\"\n\nsamples \u003d spark.read.parquet(f\"{base}/train_samples.parquet\")\nusers \u003d spark.read.parquet(f\"{base}/train_user_features.parquet\")\nitems \u003d spark.read.parquet(f\"{base}/item_features.parquet\")\n\nprint(\"train_samples columns:\")\nprint(samples.columns)\n\nprint(\"train_user_features columns:\")\nprint(users.columns)\n\nprint(\"item_features columns:\")\nprint(items.columns)",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 13:50:24.361",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "train_samples columns:\n[\u0027label_0\u0027, \u0027129_1\u0027, \u0027205\u0027]\ntrain_user_features columns:\n[\u0027129_1\u0027, \u0027130_1\u0027, \u0027130_2\u0027, \u0027130_3\u0027, \u0027130_4\u0027, \u0027130_5\u0027, \u0027150_2_180\u0027, \u0027151_2_180\u0027]\nitem_features columns:\n[\u0027205\u0027, \u0027206\u0027, \u0027213\u0027, \u0027214\u0027]\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d0"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d1"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d2"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778420958313_1678365299",
+      "id": "paragraph_1778420958313_1678365299",
+      "dateCreated": "2026-05-10 13:49:18.313",
+      "dateStarted": "2026-05-10 13:50:24.376",
+      "dateFinished": "2026-05-10 13:50:38.151",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\nsamples.printSchema()\nusers.printSchema()\nitems.printSchema()",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 13:51:57.726",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "root\n |-- label_0: array (nullable \u003d true)\n |    |-- element: byte (containsNull \u003d true)\n |-- 129_1: long (nullable \u003d true)\n |-- 205: long (nullable \u003d true)\n\nroot\n |-- 129_1: long (nullable \u003d true)\n |-- 130_1: long (nullable \u003d true)\n |-- 130_2: long (nullable \u003d true)\n |-- 130_3: long (nullable \u003d true)\n |-- 130_4: long (nullable \u003d true)\n |-- 130_5: long (nullable \u003d true)\n |-- 150_2_180: array (nullable \u003d true)\n |    |-- element: long (containsNull \u003d true)\n |-- 151_2_180: array (nullable \u003d true)\n |    |-- element: long (containsNull \u003d true)\n\nroot\n |-- 205: long (nullable \u003d true)\n |-- 206: long (nullable \u003d true)\n |-- 213: long (nullable \u003d true)\n |-- 214: long (nullable \u003d true)\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778421024375_383768820",
+      "id": "paragraph_1778421024375_383768820",
+      "dateCreated": "2026-05-10 13:50:24.376",
+      "dateStarted": "2026-05-10 13:51:57.747",
+      "dateFinished": "2026-05-10 13:51:57.973",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\r\n\r\n## Задача\r\n\r\nТекущая задача моделирует этап инженерии признаков в рекомендательной системе. Предположим, что целевой моделью является ранжирующая модель DIN; необходимо извлечь из исходных данных следующие поля для построения обучающих выборок:\r\n\r\n- ID пользователя\r\n- ID целевого товара\r\n- Метка клика\r\n- Признаки профиля пользователя\r\n- Признаки товара\r\n- Необязательная последовательность исторических действий пользователя\r\n\r\nВ этом эксперименте связаны три исходные таблицы:\r\n\r\n```text\r\ntrain_samples\r\n+ train_user_features\r\n+ item_features\r\n```\r\n\r\nНа выходе формируется таблица обучающих выборок, содержащая:\r\n\r\n- user_id\r\n- item_id\r\n- clicked\r\n- возраст, пол, провинцию, город и уровень города пользователя\r\n- категорию товара, город и провинцию, где находится товар\r\n\r\n(Из-за ограничений памяти в данной работе не рассматривается обработка мультимодальных embedding и полей последовательности исторических взаимодействий пользователя.)\r\n\r\nТакже были сформированы агрегированные результаты CTR с разбиением по бакетам по категории товара, полу пользователя, возрасту пользователя и длине истории.\r\n\r\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:00:50.817",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch2\u003eЗадача\u003c/h2\u003e\n\u003cp\u003eТекущая задача моделирует этап инженерии признаков в рекомендательной системе. Предположим, что целевой моделью является ранжирующая модель DIN; необходимо извлечь из исходных данных следующие поля для построения обучающих выборок:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003eID пользователя\u003c/li\u003e\n\u003cli\u003eID целевого товара\u003c/li\u003e\n\u003cli\u003eМетка клика\u003c/li\u003e\n\u003cli\u003eПризнаки профиля пользователя\u003c/li\u003e\n\u003cli\u003eПризнаки товара\u003c/li\u003e\n\u003cli\u003eНеобязательная последовательность исторических действий пользователя\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eВ этом эксперименте связаны три исходные таблицы:\u003c/p\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-text\"\u003etrain_samples\n+ train_user_features\n+ item_features\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eНа выходе формируется таблица обучающих выборок, содержащая:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003euser_id\u003c/li\u003e\n\u003cli\u003eitem_id\u003c/li\u003e\n\u003cli\u003eclicked\u003c/li\u003e\n\u003cli\u003eвозраст, пол, провинцию, город и уровень города пользователя\u003c/li\u003e\n\u003cli\u003eкатегорию товара, город и провинцию, где находится товар\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003e(Из-за ограничений памяти в данной работе не рассматривается обработка мультимодальных embedding и полей последовательности исторических взаимодействий пользователя.)\u003c/p\u003e\n\u003cp\u003eТакже были сформированы агрегированные результаты CTR с разбиением по бакетам по категории товара, полу пользователя, возрасту пользователя и длине истории.\u003c/p\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778421102805_1446190437",
+      "id": "paragraph_1778421102805_1446190437",
+      "dateCreated": "2026-05-10 13:51:42.806",
+      "dateStarted": "2026-05-10 16:00:50.817",
+      "dateFinished": "2026-05-10 16:00:50.823",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\r\n\r\n## Local Mode\r\n\r\nCommand:\r\n\r\n```bash\r\n/opt/spark/bin/spark-submit \\\r\n  --master local[*] \\\r\n  --driver-memory 10g \\\r\n  --conf spark.sql.adaptive.enabled\u003dtrue \\\r\n  --conf spark.sql.files.maxPartitionBytes\u003d64m \\\r\n  --conf spark.sql.shuffle.partitions\u003d128 \\\r\n  /opt/jobs/process_taobao_mm.py \\\r\n  --mode full \\\r\n  --history_mode none \\\r\n  --history_k 20 \\\r\n  --shuffle_partitions 128 \\\r\n  --output_partitions 128",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 14:03:48.354",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch2\u003eLocal Mode\u003c/h2\u003e\n\u003cp\u003eCommand:\u003c/p\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-bash\"\u003e/opt/spark/bin/spark-submit \\\n  --master local[*] \\\n  --driver-memory 10g \\\n  --conf spark.sql.adaptive.enabled\u003dtrue \\\n  --conf spark.sql.files.maxPartitionBytes\u003d64m \\\n  --conf spark.sql.shuffle.partitions\u003d128 \\\n  /opt/jobs/process_taobao_mm.py \\\n  --mode full \\\n  --history_mode none \\\n  --history_k 20 \\\n  --shuffle_partitions 128 \\\n  --output_partitions 128\u003c/code\u003e\u003c/pre\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778421367138_1920987181",
+      "id": "paragraph_1778421367138_1920987181",
+      "dateCreated": "2026-05-10 13:56:07.138",
+      "dateStarted": "2026-05-10 14:03:48.359",
+      "dateFinished": "2026-05-10 14:03:48.752",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\n\nout \u003d \"hdfs://namenode:9000/data/taobao-mm/output\"\n\ndf \u003d spark.read.parquet(f\"{out}/full_training_samples\")\n\ndf.printSchema()\ndf.show(10, truncate\u003d80)\n\nprint(\"training sample count:\", df.count())\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 14:07:38.618",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "root\n |-- user_id: long (nullable \u003d true)\n |-- item_id: long (nullable \u003d true)\n |-- clicked: integer (nullable \u003d true)\n |-- user_age: long (nullable \u003d true)\n |-- user_gender: long (nullable \u003d true)\n |-- user_province: long (nullable \u003d true)\n |-- user_city: long (nullable \u003d true)\n |-- user_city_level: long (nullable \u003d true)\n |-- item_category: long (nullable \u003d true)\n |-- item_city: long (nullable \u003d true)\n |-- item_province: long (nullable \u003d true)\n |-- hist_item_len: integer (nullable \u003d true)\n |-- hist_cat_len: integer (nullable \u003d true)\n |-- hist_item_len_bucket: string (nullable \u003d true)\n\n+--------------------+--------------------+-------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+-------------+------------+--------------------+\n|             user_id|             item_id|clicked|            user_age|         user_gender|       user_province|           user_city|     user_city_level|       item_category|           item_city|       item_province|hist_item_len|hist_cat_len|hist_item_len_bucket|\n+--------------------+--------------------+-------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+-------------+------------+--------------------+\n|-4819077413097087414|-9223046511889587554|      0| 2593208677638477497|-1616921968146500504| 9011090082377291010|-7590446055137707218| 2462676316711722248| 5262641777620243661| 3915124127934294407|-1893348562416248840|         NULL|        NULL|             unknown|\n|-8173339105328722585|-9223046511889587554|      0| 2593208677638477497|-1616921968146500504|-8796884784858241868| 8598117608132283565|  746762829127501960| 5262641777620243661| 3915124127934294407|-1893348562416248840|         NULL|        NULL|             unknown|\n|-1457138266590446413|-9223046511889587554|      0| 2593208677638477497| 5533571732986600803|-4770027663180303732| 7853936401005132211|-3266576381013309554| 5262641777620243661| 3915124127934294407|-1893348562416248840|         NULL|        NULL|             unknown|\n|  713387274598365487|-9223046511889587554|      0|-1703000253499410570|-1616921968146500504| 3280809593783020520|-3539993763276992276|  602994839685422785| 5262641777620243661| 3915124127934294407|-1893348562416248840|         NULL|        NULL|             unknown|\n| 7208893815109488032|-9223046511889587554|      0|-1703000253499410570|-1616921968146500504| 4399182682073946042|-4158532557692723561| 2462676316711722248| 5262641777620243661| 3915124127934294407|-1893348562416248840|         NULL|        NULL|             unknown|\n| 6901195109138391532|-9223046511889587554|      0| 2593208677638477497|-1616921968146500504|-5533246236496865218| -648204675178856367| 2462676316711722248| 5262641777620243661| 3915124127934294407|-1893348562416248840|         NULL|        NULL|             unknown|\n| 7278236093127605690|-9223046511889587554|      0| 2593208677638477497|-1616921968146500504|-3463977398829576044| 7709498643544542027|  602994839685422785| 5262641777620243661| 3915124127934294407|-1893348562416248840|         NULL|        NULL|             unknown|\n| 6267555876089639152|-9223023183490134054|      0|-3266576381013309554|-1616921968146500504| 3280809593783020520| 2762064219371760200|  602994839685422785| 7163887827957336827| 3877744707800971452|-1893348562416248840|         NULL|        NULL|             unknown|\n|-4690707474472173500|-9222184748925072611|      0|-7446916648201533712|-1616921968146500504|-8796884784858241868| 8598117608132283565|  746762829127501960|-4823507731448378248|-1534703480116859450| 5198818764361097254|         NULL|        NULL|             unknown|\n|-1070660904840900358|-9222184748925072611|      0| 1819085394523955522|-1616921968146500504|-4743033040384041701|  160094390699344774|  602994839685422785|-4823507731448378248|-1534703480116859450| 5198818764361097254|         NULL|        NULL|             unknown|\n+--------------------+--------------------+-------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+-------------+------------+--------------------+\nonly showing top 10 rows\n\ntraining sample count: 76015123\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d3"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d4"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d5"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d6"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d7"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778421578864_1881837603",
+      "id": "paragraph_1778421578864_1881837603",
+      "dateCreated": "2026-05-10 13:59:38.865",
+      "dateStarted": "2026-05-10 14:07:38.652",
+      "dateFinished": "2026-05-10 14:07:48.735",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n### local Result\nMODE: full\nUSER_FRACTION: 1\nHISTORY_K: 20\nSHUFFLE_PARTITIONS: 128\nOUTPUT_PARTITIONS: 128\nSPARK MASTER: local[*]\n\nUSER_FEATURES_PREP_SECONDS: 4.488768577575684\nSAMPLES_PREP_SECONDS: 0.1596512794494629\nITEM_FEATURES_PREP_SECONDS: 0.13683319091796875\nJOIN_PLAN_CREATED_SECONDS: 0.18848013877868652\nWRITE_TRAINING_SAMPLES_SECONDS: 71.12973046302795\nTRAINING_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_training_samples\nAGGREGATION_SECONDS: 5.552038192749023\nAGG_CATEGORY_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_agg_item_category\nAGG_GENDER_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_gender\nAGG_AGE_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_age\nAGG_HIST_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_agg_hist_len_bucket\n\nTOTAL_TIME_SECONDS: 81.65729355812073\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:00:27.820",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch3\u003elocal Result\u003c/h3\u003e\n\u003cp\u003eMODE: full\u003cbr /\u003e\nUSER_FRACTION: 1\u003cbr /\u003e\nHISTORY_K: 20\u003cbr /\u003e\nSHUFFLE_PARTITIONS: 128\u003cbr /\u003e\nOUTPUT_PARTITIONS: 128\u003cbr /\u003e\nSPARK MASTER: local[*]\u003c/p\u003e\n\u003cp\u003eUSER_FEATURES_PREP_SECONDS: 4.488768577575684\u003cbr /\u003e\nSAMPLES_PREP_SECONDS: 0.1596512794494629\u003cbr /\u003e\nITEM_FEATURES_PREP_SECONDS: 0.13683319091796875\u003cbr /\u003e\nJOIN_PLAN_CREATED_SECONDS: 0.18848013877868652\u003cbr /\u003e\nWRITE_TRAINING_SAMPLES_SECONDS: 71.12973046302795\u003cbr /\u003e\nTRAINING_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_training_samples\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_training_samples\u003c/a\u003e\u003cbr /\u003e\nAGGREGATION_SECONDS: 5.552038192749023\u003cbr /\u003e\nAGG_CATEGORY_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_item_category\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_agg_item_category\u003c/a\u003e\u003cbr /\u003e\nAGG_GENDER_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_gender\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_agg_user_gender\u003c/a\u003e\u003cbr /\u003e\nAGG_AGE_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_age\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_agg_user_age\u003c/a\u003e\u003cbr /\u003e\nAGG_HIST_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_hist_len_bucket\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_agg_hist_len_bucket\u003c/a\u003e\u003c/p\u003e\n\u003cp\u003eTOTAL_TIME_SECONDS: 81.65729355812073\u003c/p\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778428801167_1725650112",
+      "id": "paragraph_1778428801167_1725650112",
+      "dateCreated": "2026-05-10 16:00:01.167",
+      "dateStarted": "2026-05-10 16:00:27.821",
+      "dateFinished": "2026-05-10 16:00:27.826",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n\n## YARN Mode Command\n\n```bash\n/opt/spark/bin/spark-submit \\\n  --master yarn \\\n  --deploy-mode client \\\n  --driver-memory ... \\\n  --executor-memory ... \\\n  --executor-cores ... \\\n  --num-executors ... \\\n  --conf spark.sql.adaptive.enabled\u003dtrue \\\n  /opt/jobs/process_taobao_mm.py \\\n  --mode full \\\n  --history_mode none \\\n  --history_k 20 \\\n  --shuffle_partitions 128 \\\n  --output_partitions 128",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 14:08:57.260",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch2\u003eYARN Mode Command\u003c/h2\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-bash\"\u003e/opt/spark/bin/spark-submit \\\n  --master yarn \\\n  --deploy-mode client \\\n  --driver-memory ... \\\n  --executor-memory ... \\\n  --executor-cores ... \\\n  --num-executors ... \\\n  --conf spark.sql.adaptive.enabled\u003dtrue \\\n  /opt/jobs/process_taobao_mm.py \\\n  --mode full \\\n  --history_mode none \\\n  --history_k 20 \\\n  --shuffle_partitions 128 \\\n  --output_partitions 128\u003c/code\u003e\u003c/pre\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778422058644_2021526818",
+      "id": "paragraph_1778422058644_2021526818",
+      "dateCreated": "2026-05-10 14:07:38.654",
+      "dateStarted": "2026-05-10 14:08:57.261",
+      "dateFinished": "2026-05-10 14:08:57.284",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n\n### YARN Result\n\n\n\nMODE: full\nUSER_FRACTION: 1\nHISTORY_K: 20\nSHUFFLE_PARTITIONS: 128\nOUTPUT_PARTITIONS: 128\nSPARK MASTER: yarn\n\nUSER_FEATURES_PREP_SECONDS: 2.9233925342559814\nSAMPLES_PREP_SECONDS: 1.2970898151397705\nITEM_FEATURES_PREP_SECONDS: 0.1229863166809082\nJOIN_PLAN_CREATED_SECONDS: 0.1781749725341797\nWRITE_TRAINING_SAMPLES_SECONDS: 71.38765072822571\nTRAINING_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_training_samples\nAGGREGATION_SECONDS: 6.959504842758179\nAGG_CATEGORY_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_agg_item_category\nAGG_GENDER_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_gender\nAGG_AGE_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_age\nAGG_HIST_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output/full_agg_hist_len_bucket\n\nTOTAL_TIME_SECONDS: 82.86914587020874\n\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:02:28.890",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch3\u003eYARN Result\u003c/h3\u003e\n\u003cp\u003eMODE: full\u003cbr /\u003e\nUSER_FRACTION: 1\u003cbr /\u003e\nHISTORY_K: 20\u003cbr /\u003e\nSHUFFLE_PARTITIONS: 128\u003cbr /\u003e\nOUTPUT_PARTITIONS: 128\u003cbr /\u003e\nSPARK MASTER: yarn\u003c/p\u003e\n\u003cp\u003eUSER_FEATURES_PREP_SECONDS: 2.9233925342559814\u003cbr /\u003e\nSAMPLES_PREP_SECONDS: 1.2970898151397705\u003cbr /\u003e\nITEM_FEATURES_PREP_SECONDS: 0.1229863166809082\u003cbr /\u003e\nJOIN_PLAN_CREATED_SECONDS: 0.1781749725341797\u003cbr /\u003e\nWRITE_TRAINING_SAMPLES_SECONDS: 71.38765072822571\u003cbr /\u003e\nTRAINING_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_training_samples\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_training_samples\u003c/a\u003e\u003cbr /\u003e\nAGGREGATION_SECONDS: 6.959504842758179\u003cbr /\u003e\nAGG_CATEGORY_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_item_category\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_agg_item_category\u003c/a\u003e\u003cbr /\u003e\nAGG_GENDER_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_gender\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_agg_user_gender\u003c/a\u003e\u003cbr /\u003e\nAGG_AGE_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_age\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_agg_user_age\u003c/a\u003e\u003cbr /\u003e\nAGG_HIST_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_hist_len_bucket\"\u003ehdfs://namenode:9000/data/taobao-mm/output/full_agg_hist_len_bucket\u003c/a\u003e\u003c/p\u003e\n\u003cp\u003eTOTAL_TIME_SECONDS: 82.86914587020874\u003c/p\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778427997967_1186728736",
+      "id": "paragraph_1778427997967_1186728736",
+      "dateCreated": "2026-05-10 15:46:37.967",
+      "dateStarted": "2026-05-10 16:02:28.891",
+      "dateFinished": "2026-05-10 16:02:28.896",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n### Агрегированные результаты",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:08:35.959",
+      "progress": 0,
+      "config": {
+        "tableHide": true,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": false,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch3\u003eАгрегированные результаты\u003c/h3\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778422331000_2033680903",
+      "id": "paragraph_1778422331000_2033680903",
+      "dateCreated": "2026-05-10 14:12:11.001",
+      "dateStarted": "2026-05-10 16:01:05.820",
+      "dateFinished": "2026-05-10 16:01:05.824",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\n\ncat \u003d spark.read.parquet(\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_item_category\")\ngender \u003d spark.read.parquet(\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_gender\")\nage \u003d spark.read.parquet(\"hdfs://namenode:9000/data/taobao-mm/output/full_agg_user_age\")\n\ncat.show(20, truncate\u003dFalse)\ngender.show(20, truncate\u003dFalse)\nage.show(20, truncate\u003dFalse)",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 14:12:17.977",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+--------------------+-----------+------+-------------------+\n|item_category       |impressions|clicks|ctr                |\n+--------------------+-----------+------+-------------------+\n|2421902788023766924 |1271048    |266892|0.20997790799403326|\n|-3066197207802889811|1212074    |221168|0.18247070723404676|\n|-4254409368053245634|1088111    |179027|0.16453008930155102|\n|-9006272157955270177|982165     |185369|0.18873509033614516|\n|-4823507731448378248|924234     |183981|0.1990632242484046 |\n|-8260008059337983701|827752     |85752 |0.10359624621867419|\n|825326402737907891  |806383     |132186|0.16392458670383675|\n|-8065942433235276425|779609     |93185 |0.1195278658917483 |\n|-1826430286562925208|763274     |139695|0.18302077628741448|\n|285377220712370953  |747148     |125615|0.16812599377901033|\n|-4659617132168498444|675869     |112710|0.16676308574590637|\n|1792450202834823192 |630573     |117385|0.1861560834352248 |\n|-315057646234831789 |625182     |106964|0.1710925778413326 |\n|-8007932933949299157|503782     |59994 |0.11908722423587981|\n|-2857734240910272988|435404     |65917 |0.1513927295109829 |\n|-4846304207067878021|434181     |70330 |0.16198313606537365|\n|6106145358101352193 |426498     |54354 |0.12744256713982247|\n|-4231985838156467911|412719     |71713 |0.1737574475611736 |\n|1553681749332749790 |411614     |55244 |0.13421312200265298|\n|3842000326276083354 |394685     |65169 |0.16511648529840253|\n+--------------------+-----------+------+-------------------+\nonly showing top 20 rows\n\n+--------------------+-----------+-------+-------------------+\n|user_gender         |impressions|clicks |ctr                |\n+--------------------+-----------+-------+-------------------+\n|-1616921968146500504|52134946   |7206539|0.13822856937456116|\n|-7843689117495056247|19081286   |2509052|0.1314928144780179 |\n|5533571732986600803 |4774952    |698937 |0.14637571225846877|\n|0                   |23939      |2849   |0.11901081916537867|\n+--------------------+-----------+-------+-------------------+\n\n+--------------------+-----------+-------+-------------------+\n|user_age            |impressions|clicks |ctr                |\n+--------------------+-----------+-------+-------------------+\n|2593208677638477497 |36711171   |4919238|0.13399839520237586|\n|-7446916648201533712|7581006    |1051996|0.13876733510038114|\n|2462676316711722248 |7004331    |905490 |0.12927572954504862|\n|-1703000253499410570|5472038    |708294 |0.12943879410194153|\n|2090661578966068036 |4639302    |610696 |0.13163531927863287|\n|1819085394523955522 |4535867    |760440 |0.1676504183213485 |\n|8084300381894937330 |4115905    |604791 |0.14693998039313347|\n|-3266576381013309554|3442175    |479210 |0.139217210048879  |\n|602994839685422785  |2312540    |344319 |0.14889212727131207|\n|746762829127501960  |199561     |32716  |0.163939847966286  |\n|5533571732986600803 |1227       |187    |0.15240423797881011|\n+--------------------+-----------+-------+-------------------+\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d8"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d9"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d10"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d11"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d12"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d13"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778422126764_1851583222",
+      "id": "paragraph_1778422126764_1851583222",
+      "dateCreated": "2026-05-10 14:08:46.764",
+      "dateStarted": "2026-05-10 14:12:17.998",
+      "dateFinished": "2026-05-10 14:12:18.987",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n\n## Сравнение времени выполнения\n\n| Режим | Master | Время выполнения (с) |\n|---|---:|---:|\n| Локальный режим | `local[*]` | 81.6572 |\n| Режим YARN | `yarn` | 82.8691 |\n\n## Анализ\n\nВ локальном режиме потоки Spark driver и executor выполняются внутри контейнера `spark-client`.\n\nВ режиме YARN приложение Spark отправляется в YARN ResourceManager, а ресурсы выделяются через YARN NodeManager. Этот режим ближе к имитации среды выполнения в кластере.\n\nПоскольку оба режима запускаются через Docker-контейнеры на одной и той же машине Windows, различия в производительности ограничены по сравнению с настоящим многоузловым кластером.\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:04:21.172",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch2\u003eСравнение времени выполнения\u003c/h2\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\u003cth\u003eРежим\u003c/th\u003e\u003cth align\u003d\"right\"\u003eMaster\u003c/th\u003e\u003cth align\u003d\"right\"\u003eВремя выполнения (с)\u003c/th\u003e\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\u003ctd\u003eЛокальный режим\u003c/td\u003e\u003ctd align\u003d\"right\"\u003e\u003ccode\u003elocal[*]\u003c/code\u003e\u003c/td\u003e\u003ctd align\u003d\"right\"\u003e81.6572\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eРежим YARN\u003c/td\u003e\u003ctd align\u003d\"right\"\u003e\u003ccode\u003eyarn\u003c/code\u003e\u003c/td\u003e\u003ctd align\u003d\"right\"\u003e82.8691\u003c/td\u003e\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003ch2\u003eАнализ\u003c/h2\u003e\n\u003cp\u003eВ локальном режиме потоки Spark driver и executor выполняются внутри контейнера \u003ccode\u003espark-client\u003c/code\u003e.\u003c/p\u003e\n\u003cp\u003eВ режиме YARN приложение Spark отправляется в YARN ResourceManager, а ресурсы выделяются через YARN NodeManager. Этот режим ближе к имитации среды выполнения в кластере.\u003c/p\u003e\n\u003cp\u003eПоскольку оба режима запускаются через Docker-контейнеры на одной и той же машине Windows, различия в производительности ограничены по сравнению с настоящим многоузловым кластером.\u003c/p\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778422337997_715524210",
+      "id": "paragraph_1778422337997_715524210",
+      "dateCreated": "2026-05-10 14:12:17.998",
+      "dateStarted": "2026-05-10 16:04:21.172",
+      "dateFinished": "2026-05-10 16:04:21.178",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n## 7. Процесс подготовки conda-pack\n\n\nВ контейнере Linux Miniconda была создана среда Conda и упакована с помощью `conda-pack`.\n\n\n```bash\nconda create -y -n taobao_env -c conda-forge python\u003d3.08 pandas numpy pyarrow conda-pack\nconda activate taobao_env\nconda-pack -n taobao_env -o /work/taobao_env.tar.gz\n\nThe packed environment was uploaded to HDFS:\nhdfs://namenode:9000/envs/taobao_env.tar.gz\n\n```",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:05:28.620",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch2\u003e7. Процесс подготовки conda-pack\u003c/h2\u003e\n\u003cp\u003eВ контейнере Linux Miniconda была создана среда Conda и упакована с помощью \u003ccode\u003econda-pack\u003c/code\u003e.\u003c/p\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-bash\"\u003econda create -y -n taobao_env -c conda-forge python\u003d3.08 pandas numpy pyarrow conda-pack\nconda activate taobao_env\nconda-pack -n taobao_env -o /work/taobao_env.tar.gz\n\nThe packed environment was uploaded to HDFS:\nhdfs://namenode:9000/envs/taobao_env.tar.gz\n\n\u003c/code\u003e\u003c/pre\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778424429332_1097434648",
+      "id": "paragraph_1778424429332_1097434648",
+      "dateCreated": "2026-05-10 14:47:09.333",
+      "dateStarted": "2026-05-10 16:05:28.620",
+      "dateFinished": "2026-05-10 16:05:28.624",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n## 8. Журнал проверки conda-pack\n\nЗдесь мы приводим журнал выполнения. Из следующего вывода видно:\n{\n  \u0027executor_python\u0027: \u0027.../taobao_env/bin/python\u0027,\n  \u0027executor_python_realpath\u0027: \u0027.../taobao_env_py.tar.gz/bin/python3.8\u0027,\n  \u0027pandas_version\u0027: \u00272.0.3\u0027, \n  \u0027numpy_version\u0027: \u00271.24.4\u0027\n}\nЭто означает, что мы успешно использовали окружение conda.",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:06:27.323",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch2\u003e8. Журнал проверки conda-pack\u003c/h2\u003e\n\u003cp\u003eЗдесь мы приводим журнал выполнения. Из следующего вывода видно:\u003cbr /\u003e\n{\u003cbr /\u003e\n\u0026lsquo;executor_python\u0026rsquo;: \u0026lsquo;\u0026hellip;/taobao_env/bin/python\u0026rsquo;,\u003cbr /\u003e\n\u0026lsquo;executor_python_realpath\u0026rsquo;: \u0026lsquo;\u0026hellip;/taobao_env_py.tar.gz/bin/python3.8\u0026rsquo;,\u003cbr /\u003e\n\u0026lsquo;pandas_version\u0026rsquo;: \u0026lsquo;2.0.3\u0026rsquo;,\u003cbr /\u003e\n\u0026lsquo;numpy_version\u0026rsquo;: \u0026lsquo;1.24.4\u0026rsquo;\u003cbr /\u003e\n}\u003cbr /\u003e\nЭто означает, что мы успешно использовали окружение conda.\u003c/p\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778425838259_552291646",
+      "id": "paragraph_1778425838259_552291646",
+      "dateCreated": "2026-05-10 15:10:38.261",
+      "dateStarted": "2026-05-10 16:06:27.324",
+      "dateFinished": "2026-05-10 16:06:27.331",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%sh\ncat /opt/jobs/conda_pack_check.log",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 15:11:59.704",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "sh",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/sh",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "26/05/10 15:06:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n26/05/10 15:06:46 INFO SparkContext: Running Spark version 3.5.6\n26/05/10 15:06:46 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64\n26/05/10 15:06:46 INFO SparkContext: Java version 11.0.27\n26/05/10 15:06:46 INFO ResourceUtils: \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n26/05/10 15:06:46 INFO ResourceUtils: No custom resources configured for spark.driver.\n26/05/10 15:06:46 INFO ResourceUtils: \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n26/05/10 15:06:46 INFO SparkContext: Submitted application: check-conda-pack\n26/05/10 15:06:46 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -\u003e name: cores, amount: 4, script: , vendor: , memory -\u003e name: memory, amount: 1024, script: , vendor: , offHeap -\u003e name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -\u003e name: cpus, amount: 1.0)\n26/05/10 15:06:46 INFO ResourceProfile: Limiting resource is cpus at 4 tasks per executor\n26/05/10 15:06:46 INFO ResourceProfileManager: Added ResourceProfile id: 0\n26/05/10 15:06:46 INFO SecurityManager: Changing view acls to: root\n26/05/10 15:06:46 INFO SecurityManager: Changing modify acls to: root\n26/05/10 15:06:46 INFO SecurityManager: Changing view acls groups to: \n26/05/10 15:06:46 INFO SecurityManager: Changing modify acls groups to: \n26/05/10 15:06:46 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY\n26/05/10 15:06:46 INFO Utils: Successfully started service \u0027sparkDriver\u0027 on port 37085.\n26/05/10 15:06:46 INFO SparkEnv: Registering MapOutputTracker\n26/05/10 15:06:46 INFO SparkEnv: Registering BlockManagerMaster\n26/05/10 15:06:46 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information\n26/05/10 15:06:46 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up\n26/05/10 15:06:46 INFO SparkEnv: Registering BlockManagerMasterHeartbeat\n26/05/10 15:06:46 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-78fece85-aacb-41ec-a325-5762c0ddbe55\n26/05/10 15:06:46 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB\n26/05/10 15:06:46 INFO SparkEnv: Registering OutputCommitCoordinator\n26/05/10 15:06:46 INFO JettyUtils: Start Jetty spark-client:4040 for SparkUI\n26/05/10 15:06:46 INFO Utils: Successfully started service \u0027SparkUI\u0027 on port 4040.\n26/05/10 15:06:47 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032\n26/05/10 15:06:47 INFO Configuration: resource-types.xml not found\n26/05/10 15:06:47 INFO ResourceUtils: Unable to find \u0027resource-types.xml\u0027.\n26/05/10 15:06:47 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (8192 MB per container)\n26/05/10 15:06:47 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead\n26/05/10 15:06:47 INFO Client: Setting up container launch context for our AM\n26/05/10 15:06:47 INFO Client: Setting up the launch environment for our AM container\n26/05/10 15:06:47 INFO Client: Preparing resources for our AM container\n26/05/10 15:06:47 WARN Client: Neither spark.yarn.jars nor spark.yarn.archive is set, falling back to uploading libraries under SPARK_HOME.\n26/05/10 15:06:48 INFO Client: Uploading resource file:/tmp/spark-97b9a2be-db5f-48ab-9e00-6a0ad051fb70/__spark_libs__249280819520834123.zip -\u003e hdfs://namenode:9000/user/root/.sparkStaging/application_1778423540409_0006/__spark_libs__249280819520834123.zip\n26/05/10 15:06:48 INFO Client: Source and destination file systems are the same. Not copying hdfs://namenode:9000/envs/taobao_env_py38.tar.gz#taobao_env\n26/05/10 15:06:48 INFO Client: Uploading resource file:/opt/spark/python/lib/pyspark.zip -\u003e hdfs://namenode:9000/user/root/.sparkStaging/application_1778423540409_0006/pyspark.zip\n26/05/10 15:06:48 INFO Client: Uploading resource file:/opt/spark/python/lib/py4j-0.10.9.7-src.zip -\u003e hdfs://namenode:9000/user/root/.sparkStaging/application_1778423540409_0006/py4j-0.10.9.7-src.zip\n26/05/10 15:06:49 INFO Client: Uploading resource file:/tmp/spark-97b9a2be-db5f-48ab-9e00-6a0ad051fb70/__spark_conf__7866079751834640122.zip -\u003e hdfs://namenode:9000/user/root/.sparkStaging/application_1778423540409_0006/__spark_conf__.zip\n26/05/10 15:06:49 INFO SecurityManager: Changing view acls to: root\n26/05/10 15:06:49 INFO SecurityManager: Changing modify acls to: root\n26/05/10 15:06:49 INFO SecurityManager: Changing view acls groups to: \n26/05/10 15:06:49 INFO SecurityManager: Changing modify acls groups to: \n26/05/10 15:06:49 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY\n26/05/10 15:06:49 INFO Client: Submitting application application_1778423540409_0006 to ResourceManager\n26/05/10 15:06:49 INFO YarnClientImpl: Submitted application application_1778423540409_0006\n26/05/10 15:06:50 INFO Client: Application report for application_1778423540409_0006 (state: ACCEPTED)\n26/05/10 15:06:50 INFO Client: \n\t client token: N/A\n\t diagnostics: AM container is launched, waiting for AM container to Register with RM\n\t ApplicationMaster host: N/A\n\t ApplicationMaster RPC port: -1\n\t queue: default\n\t start time: 1778425609558\n\t final status: UNDEFINED\n\t tracking URL: http://resourcemanager:8088/proxy/application_1778423540409_0006/\n\t user: root\n26/05/10 15:06:56 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter, Map(PROXY_HOSTS -\u003e resourcemanager, PROXY_URI_BASES -\u003e http://resourcemanager:8088/proxy/application_1778423540409_0006), /proxy/application_1778423540409_0006\n26/05/10 15:06:57 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)\n26/05/10 15:06:58 INFO Client: Application report for application_1778423540409_0006 (state: RUNNING)\n26/05/10 15:06:58 INFO Client: \n\t client token: N/A\n\t diagnostics: N/A\n\t ApplicationMaster host: 172.20.0.4\n\t ApplicationMaster RPC port: -1\n\t queue: default\n\t start time: 1778425609558\n\t final status: UNDEFINED\n\t tracking URL: http://resourcemanager:8088/proxy/application_1778423540409_0006/\n\t user: root\n26/05/10 15:06:58 INFO YarnClientSchedulerBackend: Application application_1778423540409_0006 has started running.\n26/05/10 15:06:58 INFO Utils: Successfully started service \u0027org.apache.spark.network.netty.NettyBlockTransferService\u0027 on port 36415.\n26/05/10 15:06:58 INFO NettyBlockTransferService: Server created on 8e0a8379ccba:36415\n26/05/10 15:06:58 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy\n26/05/10 15:06:58 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 8e0a8379ccba, 36415, None)\n26/05/10 15:06:58 INFO BlockManagerMasterEndpoint: Registering block manager 8e0a8379ccba:36415 with 434.4 MiB RAM, BlockManagerId(driver, 8e0a8379ccba, 36415, None)\n26/05/10 15:06:58 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 8e0a8379ccba, 36415, None)\n26/05/10 15:06:58 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 8e0a8379ccba, 36415, None)\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /jobs: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /jobs/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /jobs/job: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /stages: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /stages/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /stages/stage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /stages/pool: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /storage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /storage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /environment: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /environment/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /executors: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /executors/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /static: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /api: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:06:59 INFO ServerInfo: Adding filter to /metrics/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter\n26/05/10 15:07:01 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.4:46146) with ID 1,  ResourceProfileId 0\n26/05/10 15:07:01 INFO BlockManagerMasterEndpoint: Registering block manager 82be39334648:43807 with 366.3 MiB RAM, BlockManagerId(1, 82be39334648, 43807, None)\n26/05/10 15:07:02 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.4:46170) with ID 2,  ResourceProfileId 0\n26/05/10 15:07:02 INFO BlockManagerMasterEndpoint: Registering block manager 82be39334648:43731 with 366.3 MiB RAM, BlockManagerId(2, 82be39334648, 43731, None)\n26/05/10 15:07:02 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nDRIVER_HOST: 8e0a8379ccba\nDRIVER_PYTHON: /usr/bin/python3\nSPARK_MASTER: yarn\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n26/05/10 15:07:02 INFO SparkContext: Starting job: collect at /opt/jobs/check_conda_pack.py:33\n26/05/10 15:07:02 INFO DAGScheduler: Got job 0 (collect at /opt/jobs/check_conda_pack.py:33) with 1 output partitions\n26/05/10 15:07:02 INFO DAGScheduler: Final stage: ResultStage 0 (collect at /opt/jobs/check_conda_pack.py:33)\n26/05/10 15:07:02 INFO DAGScheduler: Parents of final stage: List()\n26/05/10 15:07:02 INFO DAGScheduler: Missing parents: List()\n26/05/10 15:07:02 INFO DAGScheduler: Submitting ResultStage 0 (PythonRDD[1] at collect at /opt/jobs/check_conda_pack.py:33), which has no missing parents\n26/05/10 15:07:02 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 6.1 KiB, free 434.4 MiB)\n26/05/10 15:07:02 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 4.0 KiB, free 434.4 MiB)\n26/05/10 15:07:02 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 8e0a8379ccba:36415 (size: 4.0 KiB, free: 434.4 MiB)\n26/05/10 15:07:02 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1611\n26/05/10 15:07:02 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (PythonRDD[1] at collect at /opt/jobs/check_conda_pack.py:33) (first 15 tasks are for partitions Vector(0))\n26/05/10 15:07:02 INFO YarnScheduler: Adding task set 0.0 with 1 tasks resource profile 0\n26/05/10 15:07:02 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (82be39334648, executor 1, partition 0, PROCESS_LOCAL, 9017 bytes) \n26/05/10 15:07:02 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 82be39334648:43807 (size: 4.0 KiB, free: 366.3 MiB)\n26/05/10 15:07:03 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1040 ms on 82be39334648 (executor 1) (1/1)\n26/05/10 15:07:03 INFO YarnScheduler: Removed TaskSet 0.0, whose tasks have all completed, from pool \n26/05/10 15:07:03 INFO PythonAccumulatorV2: Connected to AccumulatorServer at host: 127.0.0.1 port: 50351\n26/05/10 15:07:03 INFO DAGScheduler: ResultStage 0 (collect at /opt/jobs/check_conda_pack.py:33) finished in 1.152 s\n26/05/10 15:07:03 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job\n26/05/10 15:07:03 INFO YarnScheduler: Killing all running tasks in stage 0: Stage finished\n26/05/10 15:07:03 INFO DAGScheduler: Job 0 finished: collect at /opt/jobs/check_conda_pack.py:33, took 1.178521 s\nEXECUTOR_ENV_RESULT:\n{\u0027executor_host\u0027: \u002782be39334648\u0027, \u0027executor_python\u0027: \u0027/tmp/hadoop-root/nm-local-dir/usercache/root/appcache/application_1778423540409_0006/container_1778423540409_0006_01_000002/taobao_env/bin/python\u0027, \u0027executor_python_realpath\u0027: \u0027/tmp/hadoop-root/nm-local-dir/filecache/11/taobao_env_py38.tar.gz/bin/python3.8\u0027, \u0027conda_python_exists\u0027: True, \u0027pandas_version\u0027: \u00272.0.3\u0027, \u0027numpy_version\u0027: \u00271.24.4\u0027, \u0027pyarrow_version\u0027: \u002717.0.0\u0027, \u0027current_workdir\u0027: \u0027/tmp/hadoop-root/nm-local-dir/usercache/root/appcache/application_1778423540409_0006/container_1778423540409_0006_01_000002\u0027}\n26/05/10 15:07:03 INFO SparkContext: SparkContext is stopping with exitCode 0.\n26/05/10 15:07:03 INFO SparkUI: Stopped Spark web UI at http://8e0a8379ccba:4040\n26/05/10 15:07:03 INFO YarnClientSchedulerBackend: Interrupting monitor thread\n26/05/10 15:07:03 INFO YarnClientSchedulerBackend: Shutting down all executors\n26/05/10 15:07:03 INFO YarnSchedulerBackend$YarnDriverEndpoint: Asking each executor to shut down\n26/05/10 15:07:03 INFO YarnClientSchedulerBackend: YARN client scheduler backend Stopped\n26/05/10 15:07:03 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n26/05/10 15:07:03 INFO MemoryStore: MemoryStore cleared\n26/05/10 15:07:03 INFO BlockManager: BlockManager stopped\n26/05/10 15:07:03 INFO BlockManagerMaster: BlockManagerMaster stopped\n26/05/10 15:07:03 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n26/05/10 15:07:03 INFO SparkContext: Successfully stopped SparkContext\n26/05/10 15:07:04 INFO ShutdownHookManager: Shutdown hook called\n26/05/10 15:07:04 INFO ShutdownHookManager: Deleting directory /tmp/spark-97b9a2be-db5f-48ab-9e00-6a0ad051fb70/pyspark-83a5a989-530b-4689-8513-36200dab656c\n26/05/10 15:07:04 INFO ShutdownHookManager: Deleting directory /tmp/spark-376f1653-36f0-408d-895c-cc71ef79c43c\n26/05/10 15:07:04 INFO ShutdownHookManager: Deleting directory /tmp/spark-97b9a2be-db5f-48ab-9e00-6a0ad051fb70\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778425908910_1799389773",
+      "id": "paragraph_1778425908910_1799389773",
+      "dateCreated": "2026-05-10 15:11:48.910",
+      "dateStarted": "2026-05-10 15:11:59.738",
+      "dateFinished": "2026-05-10 15:11:59.873",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n### YARN + conda-pack \n\n```bash\nPYSPARK_DRIVER_PYTHON\u003dpython3 \\\nPYSPARK_PYTHON\u003d./taobao_env/bin/python \\\n/opt/spark/bin/spark-submit \\\n  --master yarn \\\n  --deploy-mode client \\\n  --archives hdfs://namenode:9000/envs/taobao_env.tar.gz#taobao_env \\\n  --conf spark.pyspark.python\u003d./taobao_env/bin/python \\\n  --conf spark.executorEnv.PYSPARK_PYTHON\u003d./taobao_env/bin/python \\\n  --conf spark.yarn.appMasterEnv.PYSPARK_PYTHON\u003d./taobao_env/bin/python \\\n  --driver-memory 4g \\\n  --executor-memory 3g \\\n  --executor-cores 4 \\\n  --num-executors 2 \\\n  --conf spark.sql.adaptive.enabled\u003dtrue \\\n  --conf spark.sql.files.maxPartitionBytes\u003d64m \\\n  --conf spark.sql.shuffle.partitions\u003d128 \\\n  /opt/jobs/process_taobao_mm.py \\\n  --mode full \\\n  --history_mode none \\\n  --history_k 20 \\\n  --shuffle_partitions 128 \\\n  --output_partitions 128 \\\n  --output_base hdfs://namenode:9000/data/taobao-mm/output_conda\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:08:06.215",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch3\u003eYARN + conda-pack\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-bash\"\u003ePYSPARK_DRIVER_PYTHON\u003dpython3 \\\nPYSPARK_PYTHON\u003d./taobao_env/bin/python \\\n/opt/spark/bin/spark-submit \\\n  --master yarn \\\n  --deploy-mode client \\\n  --archives hdfs://namenode:9000/envs/taobao_env.tar.gz#taobao_env \\\n  --conf spark.pyspark.python\u003d./taobao_env/bin/python \\\n  --conf spark.executorEnv.PYSPARK_PYTHON\u003d./taobao_env/bin/python \\\n  --conf spark.yarn.appMasterEnv.PYSPARK_PYTHON\u003d./taobao_env/bin/python \\\n  --driver-memory 4g \\\n  --executor-memory 3g \\\n  --executor-cores 4 \\\n  --num-executors 2 \\\n  --conf spark.sql.adaptive.enabled\u003dtrue \\\n  --conf spark.sql.files.maxPartitionBytes\u003d64m \\\n  --conf spark.sql.shuffle.partitions\u003d128 \\\n  /opt/jobs/process_taobao_mm.py \\\n  --mode full \\\n  --history_mode none \\\n  --history_k 20 \\\n  --shuffle_partitions 128 \\\n  --output_partitions 128 \\\n  --output_base hdfs://namenode:9000/data/taobao-mm/output_conda\n\u003c/code\u003e\u003c/pre\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778426168545_1881907400",
+      "id": "paragraph_1778426168545_1881907400",
+      "dateCreated": "2026-05-10 15:16:08.546",
+      "dateStarted": "2026-05-10 16:08:06.215",
+      "dateFinished": "2026-05-10 16:08:06.219",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n### YARN + conda-pack \n\nMODE: full\nUSER_FRACTION: 1\nHISTORY_K: 20\nSHUFFLE_PARTITIONS: 128\nOUTPUT_PARTITIONS: 128\nSPARK MASTER: yarn\n\nUSER_FEATURES_PREP_SECONDS: 3.4037282466888428\nSAMPLES_PREP_SECONDS: 0.20388221740722656\nITEM_FEATURES_PREP_SECONDS: 0.13471055030822754\nJOIN_PLAN_CREATED_SECONDS: 0.21329140663146973\nWRITE_TRAINING_SAMPLES_SECONDS: 77.43481373786926\nTRAINING_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output_conda/full_training_samples\nAGGREGATION_SECONDS: 5.974977493286133\nAGG_CATEGORY_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_item_category\nAGG_GENDER_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_user_gender\nAGG_AGE_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_user_age\nAGG_HIST_OUTPUT: hdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_hist_len_bucket\n\nTOTAL_TIME_SECONDS: 87.36566758155823\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:08:14.255",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch3\u003eYARN + conda-pack\u003c/h3\u003e\n\u003cp\u003eMODE: full\u003cbr /\u003e\nUSER_FRACTION: 1\u003cbr /\u003e\nHISTORY_K: 20\u003cbr /\u003e\nSHUFFLE_PARTITIONS: 128\u003cbr /\u003e\nOUTPUT_PARTITIONS: 128\u003cbr /\u003e\nSPARK MASTER: yarn\u003c/p\u003e\n\u003cp\u003eUSER_FEATURES_PREP_SECONDS: 3.4037282466888428\u003cbr /\u003e\nSAMPLES_PREP_SECONDS: 0.20388221740722656\u003cbr /\u003e\nITEM_FEATURES_PREP_SECONDS: 0.13471055030822754\u003cbr /\u003e\nJOIN_PLAN_CREATED_SECONDS: 0.21329140663146973\u003cbr /\u003e\nWRITE_TRAINING_SAMPLES_SECONDS: 77.43481373786926\u003cbr /\u003e\nTRAINING_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output_conda/full_training_samples\"\u003ehdfs://namenode:9000/data/taobao-mm/output_conda/full_training_samples\u003c/a\u003e\u003cbr /\u003e\nAGGREGATION_SECONDS: 5.974977493286133\u003cbr /\u003e\nAGG_CATEGORY_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_item_category\"\u003ehdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_item_category\u003c/a\u003e\u003cbr /\u003e\nAGG_GENDER_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_user_gender\"\u003ehdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_user_gender\u003c/a\u003e\u003cbr /\u003e\nAGG_AGE_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_user_age\"\u003ehdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_user_age\u003c/a\u003e\u003cbr /\u003e\nAGG_HIST_OUTPUT: \u003ca href\u003d\"hdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_hist_len_bucket\"\u003ehdfs://namenode:9000/data/taobao-mm/output_conda/full_agg_hist_len_bucket\u003c/a\u003e\u003c/p\u003e\n\u003cp\u003eTOTAL_TIME_SECONDS: 87.36566758155823\u003c/p\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778429247223_348144753",
+      "id": "paragraph_1778429247223_348144753",
+      "dateCreated": "2026-05-10 16:07:27.223",
+      "dateStarted": "2026-05-10 16:08:14.255",
+      "dateFinished": "2026-05-10 16:08:14.260",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\n\nout \u003d \"hdfs://namenode:9000/data/taobao-mm/output_conda\"\n\ntrain \u003d spark.read.parquet(f\"{out}/full_training_samples\")\n\ntrain.printSchema()\ntrain.show(10, truncate\u003d80)\n\nprint(\"training sample count:\", train.count())",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 15:17:38.437",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "root\n |-- user_id: long (nullable \u003d true)\n |-- item_id: long (nullable \u003d true)\n |-- clicked: integer (nullable \u003d true)\n |-- user_age: long (nullable \u003d true)\n |-- user_gender: long (nullable \u003d true)\n |-- user_province: long (nullable \u003d true)\n |-- user_city: long (nullable \u003d true)\n |-- user_city_level: long (nullable \u003d true)\n |-- item_category: long (nullable \u003d true)\n |-- item_city: long (nullable \u003d true)\n |-- item_province: long (nullable \u003d true)\n |-- hist_item_len: integer (nullable \u003d true)\n |-- hist_cat_len: integer (nullable \u003d true)\n |-- hist_item_len_bucket: string (nullable \u003d true)\n\n+--------------------+--------------------+-------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+-------------+------------+--------------------+\n|             user_id|             item_id|clicked|            user_age|         user_gender|       user_province|           user_city|     user_city_level|       item_category|           item_city|       item_province|hist_item_len|hist_cat_len|hist_item_len_bucket|\n+--------------------+--------------------+-------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+-------------+------------+--------------------+\n|    4425603152629804|-9223305087264373758|      0| 2593208677638477497|-7843689117495056247|-4770027663180303732| 7853936401005132211|-3266576381013309554| 3955106582534717127| 4715666692091269301|-6491655963872143694|         NULL|        NULL|             unknown|\n| 8108722623067189644|-9223029961266830849|      0| 2593208677638477497|-1616921968146500504| 2925046098274700223| 5488047494101039743|-3266576381013309554| 2617613562615121573|-1534703480116859450| 5198818764361097254|         NULL|        NULL|             unknown|\n| 7290992961135861547|-9223029961266830849|      0| 1819085394523955522|-1616921968146500504|-4743033040384041701|-5251008137253644812|-1703000253499410570| 2617613562615121573|-1534703480116859450| 5198818764361097254|         NULL|        NULL|             unknown|\n|-5194293319285770137|-9223029961266830849|      0| 1819085394523955522|-1616921968146500504|-3463977398829576044|-2095349846570915917|-1703000253499410570| 2617613562615121573|-1534703480116859450| 5198818764361097254|         NULL|        NULL|             unknown|\n| 5176399658600486173|-9222561794509301548|      0|-7446916648201533712| 5533571732986600803|-1217783226842769227|-7912774462224799200|  602994839685422785| 1107612083246388491|-1534703480116859450| 5198818764361097254|         NULL|        NULL|             unknown|\n| 5813842773688411328|-9222561794509301548|      0| 2462676316711722248|-1616921968146500504| 9011090082377291010|-7295296734323404003|-1703000253499410570| 1107612083246388491|-1534703480116859450| 5198818764361097254|         NULL|        NULL|             unknown|\n| -996782265936668268|-9222321461674553816|      0| 8084300381894937330| 5533571732986600803| 1369004332925638922| 7026156650284023396|-1703000253499410570|-8065942433235276425|-2433117163082148031| 5198818764361097254|         NULL|        NULL|             unknown|\n|-5563348382172781939|-9222321461674553816|      0| 1819085394523955522| 5533571732986600803|-5533246236496865218|-5151681009588808742| 2462676316711722248|-8065942433235276425|-2433117163082148031| 5198818764361097254|         NULL|        NULL|             unknown|\n|-7916274417114130338|-9222321461674553816|      0|-3266576381013309554|-7843689117495056247| 1369004332925638922| 7026156650284023396|-1703000253499410570|-8065942433235276425|-2433117163082148031| 5198818764361097254|         NULL|        NULL|             unknown|\n|-7268186759601588111|-9221659164977767109|      0| 2462676316711722248|-7843689117495056247| 3280809593783020520| 4805224845767670875| 2090661578966068036|-8065942433235276425|-2433117163082148031| 5198818764361097254|         NULL|        NULL|             unknown|\n+--------------------+--------------------+-------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+-------------+------------+--------------------+\nonly showing top 10 rows\n\ntraining sample count: 76015123\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d14"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d15"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d16"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d17"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d18"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778425919735_1356148195",
+      "id": "paragraph_1778425919735_1356148195",
+      "dateCreated": "2026-05-10 15:11:59.735",
+      "dateStarted": "2026-05-10 15:17:38.458",
+      "dateFinished": "2026-05-10 15:17:40.964",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n### Агрегированные результаты",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:08:59.520",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch3\u003eАгрегированные результаты\u003c/h3\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778426286138_1242811040",
+      "id": "paragraph_1778426286138_1242811040",
+      "dateCreated": "2026-05-10 15:18:06.139",
+      "dateStarted": "2026-05-10 16:08:59.520",
+      "dateFinished": "2026-05-10 16:08:59.524",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\n\nout \u003d \"hdfs://namenode:9000/data/taobao-mm/output_conda\"\n\ncat \u003d spark.read.parquet(f\"{out}/full_agg_item_category\")\ngender \u003d spark.read.parquet(f\"{out}/full_agg_user_gender\")\nage \u003d spark.read.parquet(f\"{out}/full_agg_user_age\")\n\ncat.show(20, truncate\u003dFalse)\ngender.show(20, truncate\u003dFalse)\nage.show(20, truncate\u003dFalse)",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 15:17:58.910",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+--------------------+-----------+------+-------------------+\n|item_category       |impressions|clicks|ctr                |\n+--------------------+-----------+------+-------------------+\n|2421902788023766924 |1271048    |266892|0.20997790799403326|\n|-3066197207802889811|1212074    |221168|0.18247070723404676|\n|-4254409368053245634|1088111    |179027|0.16453008930155102|\n|-9006272157955270177|982165     |185369|0.18873509033614516|\n|-4823507731448378248|924234     |183981|0.1990632242484046 |\n|-8260008059337983701|827752     |85752 |0.10359624621867419|\n|825326402737907891  |806383     |132186|0.16392458670383675|\n|-8065942433235276425|779609     |93185 |0.1195278658917483 |\n|-1826430286562925208|763274     |139695|0.18302077628741448|\n|285377220712370953  |747148     |125615|0.16812599377901033|\n|-4659617132168498444|675869     |112710|0.16676308574590637|\n|1792450202834823192 |630573     |117385|0.1861560834352248 |\n|-315057646234831789 |625182     |106964|0.1710925778413326 |\n|-8007932933949299157|503782     |59994 |0.11908722423587981|\n|-2857734240910272988|435404     |65917 |0.1513927295109829 |\n|-4846304207067878021|434181     |70330 |0.16198313606537365|\n|6106145358101352193 |426498     |54354 |0.12744256713982247|\n|-4231985838156467911|412719     |71713 |0.1737574475611736 |\n|1553681749332749790 |411614     |55244 |0.13421312200265298|\n|3842000326276083354 |394685     |65169 |0.16511648529840253|\n+--------------------+-----------+------+-------------------+\nonly showing top 20 rows\n\n+--------------------+-----------+-------+-------------------+\n|user_gender         |impressions|clicks |ctr                |\n+--------------------+-----------+-------+-------------------+\n|-1616921968146500504|52134946   |7206539|0.13822856937456116|\n|-7843689117495056247|19081286   |2509052|0.1314928144780179 |\n|5533571732986600803 |4774952    |698937 |0.14637571225846877|\n|0                   |23939      |2849   |0.11901081916537867|\n+--------------------+-----------+-------+-------------------+\n\n+--------------------+-----------+-------+-------------------+\n|user_age            |impressions|clicks |ctr                |\n+--------------------+-----------+-------+-------------------+\n|2593208677638477497 |36711171   |4919238|0.13399839520237586|\n|-7446916648201533712|7581006    |1051996|0.13876733510038114|\n|2462676316711722248 |7004331    |905490 |0.12927572954504862|\n|-1703000253499410570|5472038    |708294 |0.12943879410194153|\n|2090661578966068036 |4639302    |610696 |0.13163531927863287|\n|1819085394523955522 |4535867    |760440 |0.1676504183213485 |\n|8084300381894937330 |4115905    |604791 |0.14693998039313347|\n|-3266576381013309554|3442175    |479210 |0.139217210048879  |\n|602994839685422785  |2312540    |344319 |0.14889212727131207|\n|746762829127501960  |199561     |32716  |0.163939847966286  |\n|5533571732986600803 |1227       |187    |0.15240423797881011|\n+--------------------+-----------+-------+-------------------+\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d19"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d20"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d21"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d22"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d23"
+            },
+            {
+              "jobUrl": "http://ea7bfe055dd2:4040/jobs/job?id\u003d24"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778426258457_1594935233",
+      "id": "paragraph_1778426258457_1594935233",
+      "dateCreated": "2026-05-10 15:17:38.457",
+      "dateStarted": "2026-05-10 15:17:58.934",
+      "dateFinished": "2026-05-10 15:17:59.674",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n\n## Hive\n\nHive используется как SQL-слой поверх выходных данных Spark, хранящихся в HDFS.\n\nПосле того как Spark генерирует агрегированные результаты CTR в формате Parquet, выходной каталог регистрируется как внешняя таблица Hive:\n\n```sql\nCREATE EXTERNAL TABLE full_agg_item_category (\n  item_category BIGINT,\n  impressions BIGINT,\n  clicks BIGINT,\n  ctr DOUBLE\n)\nSTORED AS PARQUET\nLOCATION \u0027/data/taobao-mm/output/full_agg_item_category\u0027;\n```\nЗатем используем Hive SQL для запроса результатов:\n```sql\nSELECT * \nFROM full_agg_item_category\nLIMIT 10;\n```",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:11:35.020",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ch2\u003eHive\u003c/h2\u003e\n\u003cp\u003eHive используется как SQL-слой поверх выходных данных Spark, хранящихся в HDFS.\u003c/p\u003e\n\u003cp\u003eПосле того как Spark генерирует агрегированные результаты CTR в формате Parquet, выходной каталог регистрируется как внешняя таблица Hive:\u003c/p\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-sql\"\u003eCREATE EXTERNAL TABLE full_agg_item_category (\n  item_category BIGINT,\n  impressions BIGINT,\n  clicks BIGINT,\n  ctr DOUBLE\n)\nSTORED AS PARQUET\nLOCATION \u0027/data/taobao-mm/output/full_agg_item_category\u0027;\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eЗатем используем Hive SQL для запроса результатов:\u003c/p\u003e\n\u003cpre\u003e\u003ccode class\u003d\"language-sql\"\u003eSELECT * \nFROM full_agg_item_category\nLIMIT 10;\n\u003c/code\u003e\u003c/pre\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778426278933_1214481209",
+      "id": "paragraph_1778426278933_1214481209",
+      "dateCreated": "2026-05-10 15:17:58.933",
+      "dateStarted": "2026-05-10 16:11:35.021",
+      "dateFinished": "2026-05-10 16:11:35.027",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%md\n\n| full_agg_item_category.item_category | impressions | clicks | ctr |\n|---|---|---|---|\n| 2421902788023766924 | 1271048 | 266892 | 0.20997790799403326 |\n| -3066197207802889811 | 1212074 | 221168 | 0.18247070723404676 |\n| -4254409368053245634 | 1088111 | 179027 | 0.16453008930155102 |\n| -9006272157955270177 | 982165 | 185369 | 0.18873509033614516 |\n| -4823507731448378248 | 924234 | 183981 | 0.1990632242484046 |\n| -8260008059337983701 | 827752 | 85752 | 0.10359624621867419 |\n| 825326402737907891 | 806383 | 132186 | 0.16392458670383675 |\n| -8065942433235276425 | 779609 | 93185 | 0.1195278658917483 |\n| -1826430286562925208 | 763274 | 139695 | 0.18302077628741448 |\n| 285377220712370953 | 747148 | 125615 | 0.16812599377901033 |\n\n10 rows selected (2.683 seconds)\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 16:11:28.589",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true,
+          "completionKey": "TAB",
+          "completionSupport": false
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/markdown",
+        "fontSize": 9.0,
+        "editorHide": true,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "\u003cdiv class\u003d\"markdown-body\"\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\u003cth\u003efull_agg_item_category.item_category\u003c/th\u003e\u003cth\u003eimpressions\u003c/th\u003e\u003cth\u003eclicks\u003c/th\u003e\u003cth\u003ectr\u003c/th\u003e\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\u003ctd\u003e2421902788023766924\u003c/td\u003e\u003ctd\u003e1271048\u003c/td\u003e\u003ctd\u003e266892\u003c/td\u003e\u003ctd\u003e0.20997790799403326\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e-3066197207802889811\u003c/td\u003e\u003ctd\u003e1212074\u003c/td\u003e\u003ctd\u003e221168\u003c/td\u003e\u003ctd\u003e0.18247070723404676\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e-4254409368053245634\u003c/td\u003e\u003ctd\u003e1088111\u003c/td\u003e\u003ctd\u003e179027\u003c/td\u003e\u003ctd\u003e0.16453008930155102\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e-9006272157955270177\u003c/td\u003e\u003ctd\u003e982165\u003c/td\u003e\u003ctd\u003e185369\u003c/td\u003e\u003ctd\u003e0.18873509033614516\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e-4823507731448378248\u003c/td\u003e\u003ctd\u003e924234\u003c/td\u003e\u003ctd\u003e183981\u003c/td\u003e\u003ctd\u003e0.1990632242484046\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e-8260008059337983701\u003c/td\u003e\u003ctd\u003e827752\u003c/td\u003e\u003ctd\u003e85752\u003c/td\u003e\u003ctd\u003e0.10359624621867419\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e825326402737907891\u003c/td\u003e\u003ctd\u003e806383\u003c/td\u003e\u003ctd\u003e132186\u003c/td\u003e\u003ctd\u003e0.16392458670383675\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e-8065942433235276425\u003c/td\u003e\u003ctd\u003e779609\u003c/td\u003e\u003ctd\u003e93185\u003c/td\u003e\u003ctd\u003e0.1195278658917483\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e-1826430286562925208\u003c/td\u003e\u003ctd\u003e763274\u003c/td\u003e\u003ctd\u003e139695\u003c/td\u003e\u003ctd\u003e0.18302077628741448\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e285377220712370953\u003c/td\u003e\u003ctd\u003e747148\u003c/td\u003e\u003ctd\u003e125615\u003c/td\u003e\u003ctd\u003e0.16812599377901033\u003c/td\u003e\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003cp\u003e10 rows selected (2.683 seconds)\u003c/p\u003e\n\n\u003c/div\u003e"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778426941665_516059007",
+      "id": "paragraph_1778426941665_516059007",
+      "dateCreated": "2026-05-10 15:29:01.665",
+      "dateStarted": "2026-05-10 16:11:28.590",
+      "dateFinished": "2026-05-10 16:11:28.596",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%sh\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-05-10 15:26:57.576",
+      "progress": 0,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1778426817576_560666570",
+      "id": "paragraph_1778426817576_560666570",
+      "dateCreated": "2026-05-10 15:26:57.576",
+      "status": "READY"
+    }
+  ],
+  "name": "Spark TAOBAO-MM Experiment",
+  "id": "2MT2AXZ4V",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.11.2",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {}
+}
